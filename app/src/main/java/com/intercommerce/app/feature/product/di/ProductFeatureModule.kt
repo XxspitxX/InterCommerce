@@ -7,6 +7,7 @@ import com.intercommerce.app.feature.product.domain.usecase.GetProductDetailUseC
 import com.intercommerce.app.feature.product.domain.usecase.GetProductsUseCase
 import com.intercommerce.app.feature.product.domain.usecase.SearchProductsUseCase
 import com.intercommerce.app.feature.product.presentation.catalog.CatalogViewModel
+import com.intercommerce.app.feature.product.presentation.detail.ProductDetailViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -26,4 +27,5 @@ val productFeatureModule = module {
     factory { GetProductDetailUseCase(get()) }
 
     viewModel { CatalogViewModel(get(), get(), get()) }
+    viewModel { (productId: Int) -> ProductDetailViewModel(productId, get(), get()) }
 }

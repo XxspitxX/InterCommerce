@@ -8,11 +8,6 @@ import com.intercommerce.app.feature.product.domain.model.Product
 import retrofit2.HttpException
 import java.io.IOException
 
-/**
- * Search results are transient and query-specific, so they are paged straight from the
- * network instead of going through Room — caching arbitrary search queries offline is out
- * of scope for this MVP (see README assumptions).
- */
 class SearchProductsPagingSource(
     private val api: DummyJsonApi,
     private val query: String,

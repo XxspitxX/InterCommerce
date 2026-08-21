@@ -55,8 +55,6 @@ class ProductRepositoryImpl(
         val remoteResult = safeApiCall { api.getProductById(productId) }
         remoteResult.fold(
             onSuccess = { dto ->
-                // Preserve the catalog's sortOrder if this product was already cached from
-                // paging; only a fresh deep-link (no prior sortOrder) falls back to the end.
                 val existingSortOrder = productDao.getById(productId)?.sortOrder ?: Int.MAX_VALUE
                 productDao.upsert(dto.toEntity(sortOrder = existingSortOrder))
                 emit(Resource.Success(dto.toDomain()))

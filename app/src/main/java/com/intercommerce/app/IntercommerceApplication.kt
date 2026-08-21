@@ -11,6 +11,7 @@ import coil3.request.crossfade
 import com.intercommerce.app.core.di.databaseModule
 import com.intercommerce.app.core.di.dispatcherModule
 import com.intercommerce.app.core.di.networkModule
+import com.intercommerce.app.feature.cart.di.cartFeatureModule
 import com.intercommerce.app.feature.product.di.productFeatureModule
 import okio.Path.Companion.toOkioPath
 import org.koin.android.ext.koin.androidContext
@@ -24,7 +25,7 @@ class IntercommerceApplication : Application(), SingletonImageLoader.Factory {
         startKoin {
             androidLogger()
             androidContext(this@IntercommerceApplication)
-            modules(networkModule, databaseModule, dispatcherModule, productFeatureModule)
+            modules(networkModule, databaseModule, dispatcherModule, productFeatureModule, cartFeatureModule)
         }
     }
 

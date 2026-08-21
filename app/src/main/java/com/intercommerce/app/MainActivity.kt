@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.intercommerce.app.core.ui.theme.InterCommerceTheme
-import com.intercommerce.app.feature.product.presentation.catalog.CatalogRoute
+import com.intercommerce.app.navigation.AppNavHost
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             InterCommerceTheme {
-                CatalogRoute(onProductClick = {})
+                AppNavHost()
             }
         }
     }
