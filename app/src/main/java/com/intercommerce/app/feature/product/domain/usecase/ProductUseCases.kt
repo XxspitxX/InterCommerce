@@ -5,21 +5,20 @@ import com.intercommerce.app.core.common.Resource
 import com.intercommerce.app.feature.product.domain.model.Product
 import com.intercommerce.app.feature.product.domain.repository.ProductRepository
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
 
-class GetProductsUseCase @Inject constructor(
+class GetProductsUseCase(
     private val repository: ProductRepository,
 ) {
     operator fun invoke(): Flow<PagingData<Product>> = repository.getCatalogStream()
 }
 
-class SearchProductsUseCase @Inject constructor(
+class SearchProductsUseCase(
     private val repository: ProductRepository,
 ) {
     operator fun invoke(query: String): Flow<PagingData<Product>> = repository.searchProducts(query)
 }
 
-class GetProductDetailUseCase @Inject constructor(
+class GetProductDetailUseCase(
     private val repository: ProductRepository,
 ) {
     operator fun invoke(productId: Int): Flow<Resource<Product>> = repository.getProductDetail(productId)

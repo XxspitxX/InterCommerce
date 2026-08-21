@@ -1,15 +1,18 @@
 *.iml
 .gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# Ignore everything under .idea (local IDE state) except the pieces that are
+# actually useful to share across the team.
+/.idea/*
+!/.idea/codeStyles
+!/.idea/codeStyles/**
+!/.idea/runConfigurations
+!/.idea/runConfigurations/**
+!/.idea/runConfigurations.xml

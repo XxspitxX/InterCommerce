@@ -1,11 +1,6 @@
 package com.intercommerce.app.core.di
 
-import javax.inject.Qualifier
+import org.koin.core.qualifier.named
 
-@Qualifier
-@Retention(AnnotationRetention.BINARY)
-annotation class IoDispatcher
-
-@Qualifier
-@Retention(AnnotationRetention.BINARY)
-annotation class DefaultDispatcher
+val IoDispatcherQualifier = named("IoDispatcher")
+val DefaultDispatcherQualifier = named("DefaultDispatcher")

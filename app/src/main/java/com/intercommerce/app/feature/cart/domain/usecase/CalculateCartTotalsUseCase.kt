@@ -2,7 +2,6 @@ package com.intercommerce.app.feature.cart.domain.usecase
 
 import com.intercommerce.app.feature.cart.domain.model.CartItem
 import com.intercommerce.app.feature.cart.domain.model.CartTotals
-import javax.inject.Inject
 
 /**
  * Pure Kotlin business logic — no Android/Room/network types — so it is trivially unit
@@ -11,7 +10,7 @@ import javax.inject.Inject
  * DummyJSON does not expose a tax rate, so a fixed [TAX_RATE] is assumed for this MVP
  * (documented as an explicit assumption in the README).
  */
-class CalculateCartTotalsUseCase @Inject constructor() {
+class CalculateCartTotalsUseCase {
 
     operator fun invoke(items: List<CartItem>): CartTotals {
         val subtotal = items.sumOf { it.unitPrice * it.quantity }

@@ -1,25 +1,18 @@
 package com.intercommerce.app.core.common
 
+import android.Manifest
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import androidx.annotation.RequiresPermission
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import javax.inject.Inject
-import javax.inject.Singleton
 
-/**
- * Exposes real-time connectivity as a [Flow] so screens can show an explicit
- * "offline / showing cached data" banner instead of silently failing.
- */
-@Singleton
-class NetworkMonitor @Inject constructor(
-    context: Context,
-) {
+class NetworkMonitor(context: Context) {
     private val connectivityManager =
         context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
@@ -43,6 +36,7 @@ class NetworkMonitor @Inject constructor(
         awaitClose { connectivityManager.unregisterNetworkCallback(callback) }
     }.distinctUntilChanged()
 
+    @RequiresPermission(Manifest.permission.ACCESS_NETWORK_STATE)
     private fun hasInternet(): Boolean {
         val network = connectivityManager.activeNetwork ?: return false
         val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
