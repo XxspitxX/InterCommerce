@@ -32,6 +32,7 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
+import com.intercommerce.app.core.ui.components.CartIconButton
 import com.intercommerce.app.core.ui.components.EmptyState
 import com.intercommerce.app.core.ui.components.FullScreenError
 import com.intercommerce.app.core.ui.components.OfflineBanner
@@ -41,19 +42,23 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun CatalogRoute(
     onProductClick: (Int) -> Unit,
+    onCartClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: CatalogViewModel = koinViewModel(),
 ) {
     val query by viewModel.query.collectAsState()
     val isOnline by viewModel.isOnline.collectAsState()
+    val cartItemCount by viewModel.cartItemCount.collectAsState()
     val lazyPagingItems = viewModel.products.collectAsLazyPagingItems()
 
     CatalogScreen(
         query = query,
         onQueryChange = viewModel::onSearchQueryChange,
         isOnline = isOnline,
+        cartItemCount = cartItemCount,
         lazyPagingItems = lazyPagingItems,
         onProductClick = onProductClick,
+        onCartClick = onCartClick,
         modifier = modifier,
     )
 }
@@ -63,13 +68,20 @@ private fun CatalogScreen(
     query: String,
     onQueryChange: (String) -> Unit,
     isOnline: Boolean,
+    cartItemCount: Int,
     lazyPagingItems: LazyPagingItems<Product>,
     onProductClick: (Int) -> Unit,
+    onCartClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
         modifier = modifier,
-        topBar = { TopAppBar(title = { Text("InterCommerce") }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("InterCommerce") },
+                actions = { CartIconButton(itemCount = cartItemCount, onClick = onCartClick) },
+            )
+        },
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             OfflineBanner(visible = !isOnline)

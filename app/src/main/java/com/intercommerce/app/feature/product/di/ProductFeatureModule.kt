@@ -26,6 +26,6 @@ val productFeatureModule = module {
     factory { SearchProductsUseCase(get()) }
     factory { GetProductDetailUseCase(get()) }
 
-    viewModel { CatalogViewModel(get(), get(), get()) }
+    viewModel { CatalogViewModel(get(), get(), get(), get()) }
     viewModel { (productId: Int) -> ProductDetailViewModel(productId, get(), get()) }
 }

@@ -8,6 +8,8 @@ import com.intercommerce.app.feature.cart.domain.usecase.ClearCartUseCase
 import com.intercommerce.app.feature.cart.domain.usecase.ObserveCartUseCase
 import com.intercommerce.app.feature.cart.domain.usecase.RemoveFromCartUseCase
 import com.intercommerce.app.feature.cart.domain.usecase.UpdateCartItemQuantityUseCase
+import com.intercommerce.app.feature.cart.presentation.CartViewModel
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val cartFeatureModule = module {
@@ -20,4 +22,6 @@ val cartFeatureModule = module {
     factory { RemoveFromCartUseCase(get()) }
     factory { ClearCartUseCase(get()) }
     factory { CalculateCartTotalsUseCase() }
+
+    viewModel { CartViewModel(get(), get(), get(), get(), get()) }
 }

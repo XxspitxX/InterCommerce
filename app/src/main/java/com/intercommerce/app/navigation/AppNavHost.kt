@@ -6,6 +6,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.intercommerce.app.feature.cart.presentation.CartRoute
 import com.intercommerce.app.feature.product.presentation.catalog.CatalogRoute
 import com.intercommerce.app.feature.product.presentation.detail.ProductDetailRoute
 
@@ -23,6 +24,7 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                 onProductClick = { productId ->
                     navController.navigate(ProductDetail(productId))
                 },
+                onCartClick = { navController.navigate(Cart) },
             )
         }
 
@@ -32,6 +34,10 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                 productId = route.productId,
                 onBack = { navController.popBackStack() },
             )
+        }
+
+        composable<Cart> {
+            CartRoute(onBack = { navController.popBackStack() })
         }
     }
 }
