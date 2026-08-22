@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
@@ -52,6 +53,7 @@ fun ProductGridItem(
                 Text(
                     text = product.title,
                     style = MaterialTheme.typography.bodyLarge,
+                    minLines = 2,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -60,13 +62,12 @@ fun ProductGridItem(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
-                if (product.discountPercentage > 0) {
-                    Text(
-                        text = "-${product.discountPercentage.toInt()}%",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.tertiary,
-                    )
-                }
+                Text(
+                    text = "-${product.discountPercentage.toInt()}%",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.alpha(if (product.discountPercentage > 0) 1f else 0f),
+                )
             }
         }
     }
@@ -88,7 +89,13 @@ fun ShimmerProductCard(modifier: Modifier = Modifier) {
             ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth(0.8f)
+                        .fillMaxWidth()
+                        .height(16.dp)
+                        .shimmerEffect(RoundedCornerShape(4.dp)),
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(0.6f)
                         .height(16.dp)
                         .shimmerEffect(RoundedCornerShape(4.dp)),
                 )
@@ -96,6 +103,12 @@ fun ShimmerProductCard(modifier: Modifier = Modifier) {
                     modifier = Modifier
                         .fillMaxWidth(0.4f)
                         .height(16.dp)
+                        .shimmerEffect(RoundedCornerShape(4.dp)),
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(0.3f)
+                        .height(14.dp)
                         .shimmerEffect(RoundedCornerShape(4.dp)),
                 )
             }
