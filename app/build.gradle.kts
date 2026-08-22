@@ -92,6 +92,7 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.androidx.room.testing)
     testImplementation(libs.koin.test)
+    testImplementation(libs.androidx.paging.testing)
 
     // Instrumented testing
     androidTestImplementation(platform(libs.androidx.compose.bom))
